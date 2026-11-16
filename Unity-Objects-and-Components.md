@@ -1,6 +1,14 @@
 # Unity Objects and Components
 
-UniLuau wraps real Unity GameObjects, scenes, transforms, and components. Components are accessed by their Unity type name; inspector properties use their Unity label.
+UniLuau wraps real Unity GameObjects, scenes, transforms, and components. Start with the `Unity` global to find or create GameObjects in the scene attached to the behaviour:
+
+```lua
+local scene = Unity.Scene
+local cameraObject = Unity.Find("Main Camera")
+local marker = Unity.Create("Empty", "SpawnMarker")
+```
+
+Components are accessed by their Unity type name; inspector properties use their Unity label.
 
 ```lua
 local scene = game.SampleScene

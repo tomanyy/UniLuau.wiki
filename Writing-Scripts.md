@@ -6,12 +6,20 @@ Each Lua Behaviour runs its script in a separate environment. Scripts can access
 
 In the Unity Editor, **Hot Reload** is enabled by default. Saving a changed script while in Play mode restarts that behaviour and cleans up its owned tasks and connections. Inspector values can be edited while playing and read through `script:GetAttribute("Name")`.
 
-```lua
-local RunService = game:GetService("RunService")
+The Unity-style global is available alongside the existing APIs:
 
-RunService.Heartbeat:Connect(function(deltaTime)
-    print("Frame time: " .. tostring(deltaTime))
+```lua
+local player = Unity.Current
+local scene = Unity.Scene
+local target = Unity.Find("Target")
+
+Unity.Update:Connect(function(deltaTime)
+    if target then
+        target.Transform.Position = target.Transform.Position + Vector3.new(0, deltaTime, 0)
+    end
 end)
 ```
+
+`Unity.FixedUpdate` and `Unity.LateUpdate` follow Unity's corresponding frame callbacks. `Unity.FindInScene(name, sceneName)` searches a named loaded scene. `Unity.Create(typeName, name)` creates a GameObject or supported primitive in the behaviour's scene, and `Unity.Instantiate(gameObject)` clones a wrapped GameObject.
 
 Disable the behaviour or leave Play mode to stop it. Connections and scheduled work owned by the behaviour are cleaned up when it stops.
