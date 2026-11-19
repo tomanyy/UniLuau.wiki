@@ -25,18 +25,17 @@ The bridge also exposes mouse and gamepad state through `UserInputService`. Inpu
 
 ## UI
 
-UI objects are created with `GameObject.new` and parented to a `ScreenGui`. `CoreGui` is a UniLuau UI root intended for runtime-created screens.
+Create a `Canvas` and parent UI objects to it. UniLuau attaches the canvas to a Unity uGUI canvas automatically.
 
 ```lua
-local screen = GameObject.new("ScreenGui")
-screen.Name = "Hud"
-screen.Parent = game:GetService("CoreGui")
+local canvas = GameObject.new("Canvas")
+canvas.Name = "Hud"
 
 local label = GameObject.new("TextLabel")
 label.Text = "Ready"
 label.Size = UDim2.new(0, 220, 0, 48)
 label.Position = UDim2.new(0, 20, 0, 20)
-label.Parent = screen
+label.Parent = canvas
 ```
 
-The package supports common uGUI objects, scrolling frames, list and grid layouts, and button events. Destroy the screen when it is no longer needed.
+The package supports common uGUI objects, scrolling frames, list and grid layouts, and button events. Destroy the canvas when it is no longer needed.
