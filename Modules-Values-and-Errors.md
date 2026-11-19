@@ -1,4 +1,4 @@
-# Modules, Inspector Values, and Errors
+# Modules, Attributes, and Errors
 
 ## Modules
 
@@ -15,9 +15,9 @@ helpers.move(script.Parent)
 
 Modules are cached while running. Hot reload clears the module cache and reloads the behaviour.
 
-## Inspector values
+## Inspector attributes
 
-Use the Lua Behaviour **Values** list to expose editable values to the script. Give each value a name, then read or watch it as an attribute:
+Add attributes manually in the Lua Behaviour **Attributes** list with the **+** control. Set each name, type, and default value; the default is available before the Lua script starts. Supported types are Number, Integer, Boolean, String, Vector2, Vector3, Color, and GameObject. An attribute that is not listed returns `nil`. Read or watch an attribute like this:
 
 ```lua
 local speed = script:GetAttribute("Speed")

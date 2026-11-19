@@ -4,7 +4,7 @@ UniLuau runs Lua and preprocesses a practical subset of Luau syntax before execu
 
 Each Lua Behaviour runs its script in a separate environment. Scripts can access shared built-ins and services, but their own top-level variables are not a global namespace for other scripts. Use `require` for reusable modules.
 
-In the Unity Editor, **Hot Reload** is enabled by default. Saving a changed script while in Play mode restarts that behaviour and cleans up its owned tasks, signal waiters, connections, and tracked objects. Inspector values can be edited while playing and read through `script:GetAttribute("Name")`.
+In the Unity Editor, **Hot Reload** is enabled by default. Saving a changed script while in Play mode restarts that behaviour and cleans up its owned tasks, signal waiters, connections, and tracked objects. Add default attributes in the Lua Behaviour Inspector. Their values can be edited while playing and read through `script:GetAttribute("Name")`.
 
 The Unity-style global is available alongside the existing APIs:
 

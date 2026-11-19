@@ -4,6 +4,6 @@
 * [Unity Objects and Components](Unity-Objects-and-Components)
 * [Input and UI](Input-and-UI)
 * [Audio, Animation, and Scenes](Audio-Animation-and-Scenes)
-* [Modules, Values, and Errors](Modules-Values-and-Errors)
+* [Modules, Attributes, and Errors](Modules-Values-and-Errors)
 * [Performance, Debugging, and Tests](Performance-and-Debugging)
 * [Samples and Troubleshooting](Samples-and-Troubleshooting)
